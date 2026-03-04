@@ -3,180 +3,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Travel In Your Hand - Ultra Pro Demo</title>
+    <title>Travel In Your Hand - Fully Interactive Pro</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
 
+        /* <!-- Chosen Palette: Vibrant Global Traveler (Emerald 500, Blue 600, Amber 500, Rose 500) --> */
+        /* <!-- Application Structure Plan: SPA dashboard dengan sidebar info dinamis dan phone frame sebagai inti interaksi. Struktur dirancang untuk mensimulasikan 'User Journey' lengkap dari pemilihan profil (Backpacker/Premium), pencarian tiket, hingga proses pembayaran. Sidebar berubah secara reaktif untuk menjelaskan logika bisnis dibalik fitur yang sedang digunakan. --> */
+        /* <!-- Visualization & Content Choices: 
+            1. Persona Switcher -> Goal: Organize -> Mengubah state global aplikasi (harga, tema, konten).
+            2. Wallet Chart -> Goal: Inform -> Chart.js Doughnut menunjukkan alokasi pengeluaran.
+            3. Search & Checkout -> Goal: Change/Process -> Simulasi alur transaksi dari input hingga sukses.
+            4. Live Assistant Sidebar -> Goal: Inform -> Memberikan konteks strategi dari dokumen PDF ke UI.
+        --> */
+        /* <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. --> */
+
         :root {
-            --primary-blue: #0194f3;
-            --ai-emerald: #10b981;
+            --primary: #0194f3;
+            --emerald: #10b981;
         }
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #0f172a;
-            color: #1e293b;
+            background-color: #020617;
+            color: #f8fafc;
             overflow: hidden;
         }
 
+        /* Frame Smartphone */
         .phone-frame {
             width: 375px;
-            height: 812px;
+            height: 780px;
             background: #ffffff;
             border: 12px solid #1e293b;
-            border-radius: 50px;
+            border-radius: 45px;
             position: relative;
-            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.6);
+            box-shadow: 0 40px 80px -20px rgba(0,0,0,0.8);
             margin: 10px auto;
             overflow: hidden;
             display: flex;
             flex-direction: column;
+            color: #1e293b;
         }
 
         .phone-notch {
-            width: 160px;
-            height: 30px;
-            background: #1e293b;
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            border-bottom-left-radius: 20px;
-            border-bottom-right-radius: 20px;
-            z-index: 100;
+            width: 150px; height: 26px; background: #1e293b; position: absolute; top: 0; left: 50%; transform: translateX(-50%); border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; z-index: 200;
         }
 
-        .screen-content {
-            flex: 1;
-            overflow-y: auto;
-            padding-bottom: 90px;
-            scrollbar-width: none;
-            background: #f8fafc;
-        }
-
+        .screen-content { flex: 1; overflow-y: auto; padding-bottom: 90px; scrollbar-width: none; background: #f8fafc; position: relative; }
         .screen-content::-webkit-scrollbar { display: none; }
 
-        /* Header Styles */
-        .header-main {
-            background: linear-gradient(135deg, #0194f3 0%, #0076c4 100%);
-            padding: 50px 20px 20px;
-            color: white;
-            transition: all 0.5s ease;
-        }
-
-        /* Persona Colors */
-        .persona-backpacker .header-main { background: linear-gradient(135deg, #10b981 0%, #065f46 100%); }
-        .persona-executive .header-main { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
-        .persona-premium .header-main { background: linear-gradient(135deg, #b45309 0%, #78350f 100%); }
-
-        .persona-chip {
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 10px;
-            font-weight: 800;
-            border: 1px solid rgba(255,255,255,0.3);
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        .persona-chip.active { background: white; color: #1e293b; border-color: white; }
-
-        /* Menu Grid */
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            padding: 20px;
-            background: white;
-            margin: -20px 15px 20px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-        }
-
-        .menu-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-        }
-
-        .menu-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            color: white;
-        }
-
-        /* Bottom Nav */
-        .bottom-nav {
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-            height: 80px;
-            background: white;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            border-top: 1px solid #f1f5f9;
-            padding-bottom: 20px;
-            z-index: 90;
-        }
-
-        .nav-link {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            color: #94a3b8;
-            font-size: 9px;
-            font-weight: 700;
-            cursor: pointer;
-        }
+        /* Navigation */
+        .bottom-nav { position: absolute; bottom: 0; width: 100%; height: 75px; background: white; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid #e2e8f0; padding-bottom: 15px; z-index: 100; }
+        .nav-link { display: flex; flex-direction: column; align-items: center; color: #94a3b8; font-size: 9px; font-weight: 700; cursor: pointer; transition: 0.2s; }
         .nav-link.active { color: #0194f3; }
 
-        .view-section { display: none; min-height: 100%; }
-        .view-section.active { display: block; animation: fadeIn 0.3s ease; }
+        /* Persona Dynamics */
+        .persona-backpacker .header-bg { background: linear-gradient(135deg, #10b981 0%, #065f46 100%); }
+        .persona-executive .header-bg { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
+        .persona-premium .header-bg { background: linear-gradient(135deg, #b45309 0%, #78350f 100%); }
 
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .header-bg { padding: 45px 20px 20px; color: white; border-bottom-left-radius: 25px; border-bottom-right-radius: 25px; transition: 0.5s ease; }
 
-        /* Floating AI */
-        .ai-fab {
-            position: absolute;
-            right: 20px;
-            bottom: 100px;
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 24px;
-            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
-            cursor: pointer;
-            z-index: 85;
-        }
+        .chip { padding: 4px 10px; border-radius: 20px; font-size: 9px; font-weight: 800; border: 1px solid rgba(255,255,255,0.3); cursor: pointer; }
+        .chip.active { background: white; color: #1e293b; border-color: white; }
+
+        /* Overlays */
+        .overlay-view { position: absolute; inset: 0; background: white; z-index: 150; display: none; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+        /* Utility */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .service-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; margin-bottom: 6px; }
+
+        .ai-fab { position: absolute; right: 20px; bottom: 90px; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4); cursor: pointer; z-index: 120; }
     </style>
 </head>
-<body class="flex items-center justify-center min-h-screen">
+<body class="flex items-center justify-center min-h-screen p-4">
 
-    <div class="hidden xl:block w-1/4 p-10">
-        <h2 class="text-4xl font-black text-emerald-500 mb-4 tracking-tighter uppercase">Ultra Pro<br>Architecture</h2>
-        <p class="text-slate-400 text-sm mb-6 leading-relaxed">Milzon, sistem pemilihan persona kini sudah aktif. AI akan menyesuaikan rekomendasi berdasarkan segmentasi pasar yang kamu buat.</p>
-        <div class="bg-blue-500/10 p-5 rounded-2xl border border-blue-500/20">
-            <p class="text-blue-500 font-bold mb-2">&#128161; Tugas Milzon:</p>
-            <ul class="text-xs text-slate-300 space-y-2">
-                <li>1. Ganti Persona (Backpacker/Premium) di atas.</li>
-                <li>2. Buka tab <b>Pembayaran</b> untuk cek saldo.</li>
-                <li>3. Lihat menu <b>Akun</b> untuk profil lengkap.</li>
-            </ul>
+    <!-- SIDEBAR INFO DINAMIS -->
+    <div class="hidden xl:block w-1/4 max-w-sm p-8 h-[780px] overflow-y-auto no-scrollbar">
+        <h2 class="text-3xl font-black text-emerald-400 mb-2 uppercase italic tracking-tighter">Mission Control</h2>
+        <p class="text-slate-400 text-sm mb-8">Halo **Milzon**, panel ini akan memberikan info strategis secara *real-time* saat kamu menguji aplikasi.</p>
+        
+        <div id="sidebar-content" class="space-y-6">
+            <div class="bg-slate-800/50 p-5 rounded-2xl border border-slate-700">
+                <h4 class="text-emerald-400 font-bold mb-2 flex items-center gap-2"><i class="fa-solid fa-user-gear"></i> Smart Persona</h4>
+                <p class="text-xs text-slate-300 leading-relaxed">Saat ini aplikasi dalam mode **Executive**. AI memprioritaskan kenyamanan, kecepatan, dan akses pusat bisnis.</p>
+            </div>
+            
+            <div class="bg-blue-500/10 p-5 rounded-2xl border border-blue-500/20">
+                <h4 class="text-blue-400 font-bold mb-2 flex items-center gap-2"><i class="fa-solid fa-chart-line"></i> Strategic Metric</h4>
+                <p class="text-xs text-slate-300">Target LTV/CAC: **7.7x**. <br>Sistem Wallet terintegrasi untuk meningkatkan loyalitas pengguna hingga 18%.</p>
+            </div>
+        </div>
+
+        <div class="mt-12">
+            <p class="text-[10px] text-slate-600 font-bold uppercase tracking-widest">Vision 2028 Implementation</p>
+            <div class="flex gap-4 mt-2 opacity-30 grayscale">
+                <i class="fa-solid fa-plane"></i>
+                <i class="fa-solid fa-hotel"></i>
+                <i class="fa-solid fa-train"></i>
+            </div>
         </div>
     </div>
 
@@ -184,185 +114,176 @@
     <div class="phone-frame persona-executive" id="app-shell">
         <div class="phone-notch"></div>
 
+        <!-- OVERLAY: SEARCH & BOOKING -->
+        <div id="overlay-booking" class="overlay-view p-6">
+            <div class="flex items-center justify-between mb-8">
+                <button onclick="closeOverlay()" class="text-slate-400 text-2xl"><i class="fa-solid fa-arrow-left"></i></button>
+                <h3 class="text-lg font-black" id="overlay-title">Cari Penerbangan</h3>
+                <div class="w-8"></div>
+            </div>
+            
+            <div class="space-y-4 mb-8">
+                <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                    <p class="text-[9px] font-bold text-slate-400 uppercase mb-1">Dari</p>
+                    <p class="text-sm font-black">Jakarta (CGK)</p>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                    <p class="text-[9px] font-bold text-slate-400 uppercase mb-1">Ke</p>
+                    <p class="text-sm font-black">Bali (DPS)</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <p class="text-[9px] font-bold text-slate-400 uppercase mb-1">Tanggal</p>
+                        <p class="text-sm font-black">22 Okt 2026</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <p class="text-[9px] font-bold text-slate-400 uppercase mb-1">Penumpang</p>
+                        <p class="text-sm font-black">1 Dewasa</p>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="text-xs font-bold text-slate-400 mb-4 uppercase">Rekomendasi Terbaik</h4>
+            <div class="bg-white p-4 rounded-2xl border-2 border-emerald-500 mb-8 relative">
+                <span class="absolute -top-3 left-4 bg-emerald-500 text-white text-[8px] px-2 py-1 rounded font-bold italic">AI BEST CHOICE</span>
+                <div class="flex justify-between items-center mb-3">
+                    <p class="text-xs font-black">Garuda Indonesia</p>
+                    <p class="text-sm font-black text-emerald-500" id="ticket-price">$120.00</p>
+                </div>
+                <div class="flex justify-between items-center text-[10px] text-slate-500">
+                    <span>09:00 - 11:50</span>
+                    <span>Langsung</span>
+                </div>
+            </div>
+
+            <button class="w-full bg-blue-600 text-white py-4 rounded-2xl font-black text-sm shadow-xl shadow-blue-500/20" onclick="processPayment()">Lanjut ke Pembayaran</button>
+        </div>
+
+        <!-- OVERLAY: SUCCESS PAYMENT -->
+        <div id="overlay-success" class="overlay-view p-8 flex flex-col items-center justify-center text-center">
+            <div class="w-20 h-20 bg-emerald-100 text-emerald-500 rounded-full flex items-center justify-center text-4xl mb-6">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="text-2xl font-black mb-2">Pemesanan Berhasil!</h3>
+            <p class="text-sm text-slate-500 mb-8">E-tiket kamu telah dikirim ke email dan tersimpan di tab 'Pesanan'.</p>
+            <button class="w-full bg-slate-900 text-white py-4 rounded-2xl font-bold" onclick="goHome()">Kembali ke Beranda</button>
+        </div>
+
         <div class="screen-content">
             
             <!-- VIEW: HOME -->
-            <div id="view-home" class="view-section active">
-                <div class="header-main">
+            <div id="view-home" class="active">
+                <div class="header-bg">
                     <div class="flex justify-between items-center mb-6">
                         <div class="flex items-center gap-2">
                             <span class="text-xl">&#127758;</span>
-                            <span class="font-extrabold text-base tracking-tight">Travel<span class="opacity-70">InYourHand</span></span>
+                            <span class="font-extrabold text-base">Travel<span class="opacity-70">InYourHand</span></span>
                         </div>
-                        <div class="flex gap-4">
+                        <div class="flex gap-3">
                             <i class="fa-solid fa-magnifying-glass text-lg"></i>
                             <i class="fa-solid fa-bell text-lg"></i>
                         </div>
                     </div>
-                    
-                    <!-- Persona Switcher -->
-                    <div class="flex gap-2 mb-6 overflow-x-auto no-scrollbar pb-2">
-                        <div class="persona-chip" onclick="setPersona('backpacker', this)">BACKPACKER</div>
-                        <div class="persona-chip active" onclick="setPersona('executive', this)">EXECUTIVE</div>
-                        <div class="persona-chip" onclick="setPersona('premium', this)">PREMIUM</div>
+
+                    <div class="flex gap-2 mb-6 overflow-x-auto no-scrollbar">
+                        <div class="chip" data-p="backpacker" onclick="setPersona('backpacker')">BACKPACKER</div>
+                        <div class="chip active" data-p="executive" onclick="setPersona('executive')">EXECUTIVE</div>
+                        <div class="chip" data-p="premium" onclick="setPersona('premium')">PREMIUM</div>
                     </div>
 
-                    <div class="bg-white/20 p-3 rounded-xl flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-full bg-white/30 flex items-center justify-center font-bold">M</div>
-                            <div>
-                                <p class="text-[10px] font-bold opacity-80 uppercase tracking-widest">Saldo Wallet</p>
-                                <p class="text-sm font-black">$1,240.50</p>
-                            </div>
+                    <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20 flex justify-between items-center">
+                        <div>
+                            <p class="text-[9px] font-bold opacity-70 uppercase tracking-widest mb-1">Saldo Travel Wallet</p>
+                            <h4 class="text-xl font-black">$1,240.50</h4>
                         </div>
-                        <div class="text-[10px] font-bold bg-white text-blue-600 px-3 py-1.5 rounded-lg">TOP UP</div>
+                        <button class="bg-white text-blue-600 text-[10px] font-black px-4 py-2 rounded-xl" onclick="switchTab('payment')">TOP UP</button>
                     </div>
                 </div>
 
-                <!-- MAIN MENU -->
-                <div class="menu-grid">
-                    <div class="menu-item" onclick="openOverlay('Pesawat')">
-                        <div class="menu-icon bg-blue-500"><i class="fa-solid fa-plane"></i></div>
-                        <span class="text-[9px] font-bold">Pesawat</span>
+                <div class="grid grid-cols-4 gap-4 p-5 bg-white mx-4 -mt-5 rounded-3xl shadow-lg border border-slate-100">
+                    <div class="flex flex-col items-center gap-1 cursor-pointer" onclick="openOverlay('Pesawat')">
+                        <div class="service-icon bg-blue-500"><i class="fa-solid fa-plane"></i></div>
+                        <span class="text-[9px] font-bold text-slate-600">Pesawat</span>
                     </div>
-                    <div class="menu-item" onclick="openOverlay('Hotel')">
-                        <div class="menu-icon bg-blue-600"><i class="fa-solid fa-hotel"></i></div>
-                        <span class="text-[9px] font-bold">Hotel</span>
+                    <div class="flex flex-col items-center gap-1 cursor-pointer" onclick="openOverlay('Hotel')">
+                        <div class="service-icon bg-indigo-600"><i class="fa-solid fa-hotel"></i></div>
+                        <span class="text-[9px] font-bold text-slate-600">Hotel</span>
                     </div>
-                    <div class="menu-item">
-                        <div class="menu-icon bg-orange-500"><i class="fa-solid fa-train"></i></div>
-                        <span class="text-[9px] font-bold">Kereta</span>
+                    <div class="flex flex-col items-center gap-1 cursor-pointer">
+                        <div class="service-icon bg-orange-500"><i class="fa-solid fa-train"></i></div>
+                        <span class="text-[9px] font-bold text-slate-600">Kereta</span>
                     </div>
-                    <div class="menu-item">
-                        <div class="menu-icon bg-emerald-500"><i class="fa-solid fa-bus"></i></div>
-                        <span class="text-[9px] font-bold">Bus</span>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-icon bg-purple-500"><i class="fa-solid fa-car"></i></div>
-                        <span class="text-[9px] font-bold">Mobil</span>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-icon bg-rose-500"><i class="fa-solid fa-ticket"></i></div>
-                        <span class="text-[9px] font-bold">Xperience</span>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-icon bg-cyan-500"><i class="fa-solid fa-file-invoice-dollar"></i></div>
-                        <span class="text-[9px] font-bold">Tagihan</span>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-icon bg-slate-400"><i class="fa-solid fa-ellipsis"></i></div>
-                        <span class="text-[9px] font-bold">Semua</span>
+                    <div class="flex flex-col items-center gap-1 cursor-pointer">
+                        <div class="service-icon bg-emerald-500"><i class="fa-solid fa-bus"></i></div>
+                        <span class="text-[9px] font-bold text-slate-600">Bus</span>
                     </div>
                 </div>
 
-                <!-- DYNAMIC CONTENT BASED ON PERSONA -->
-                <div class="px-5 mb-6">
-                    <h4 class="font-black text-sm mb-4" id="section-title">Rekomendasi Executive</h4>
-                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100">
-                        <div class="h-32 bg-slate-200" id="persona-img" style="background: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=400&q=80'); background-size: cover;"></div>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h4 class="font-black text-sm" id="dynamic-offer-title">Penawaran Executive</h4>
+                        <span class="text-blue-500 text-[10px] font-bold">Lihat Semua</span>
+                    </div>
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 group">
+                        <div id="offer-img" class="h-40 bg-slate-200 transition-transform duration-500 group-hover:scale-105" style="background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80'); background-size: cover;"></div>
                         <div class="p-4">
-                            <div class="flex justify-between items-start mb-2">
-                                <h5 class="text-xs font-bold" id="persona-deal">Business Suite - Grand Hyatt</h5>
-                                <span class="text-[10px] font-bold text-blue-500">$250/malam</span>
+                            <div class="flex justify-between mb-2">
+                                <h5 class="text-xs font-black" id="offer-name">The Ritz-Carlton Bali</h5>
+                                <p class="text-xs font-black text-blue-500" id="offer-price">$450</p>
                             </div>
-                            <p class="text-[10px] text-slate-500 leading-relaxed mb-4" id="persona-desc">Akses lounge eksklusif dan pusat bisnis 24 jam untuk menunjang produktivitas Anda.</p>
-                            <button class="w-full py-2 bg-slate-900 text-white rounded-lg text-[10px] font-bold">Lihat Detail</button>
+                            <p class="text-[10px] text-slate-500 leading-relaxed" id="offer-desc">Nikmati akses VIP Lounge dan layanan concierge 24/7 untuk mendukung bisnis Anda.</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- VIEW: PAYMENT (Wallet) -->
-            <div id="view-payment" class="view-section p-5">
-                <h3 class="text-xl font-black mb-6">Pembayaran</h3>
+            <!-- VIEW: PAYMENT -->
+            <div id="view-payment" class="hidden p-6">
+                <h3 class="text-xl font-black mb-6">Metode Pembayaran</h3>
                 <div class="bg-slate-900 text-white p-6 rounded-3xl mb-8 relative overflow-hidden">
-                    <div class="relative z-10">
-                        <p class="text-[10px] font-bold opacity-60 uppercase tracking-widest mb-1">Travel Wallet Balance</p>
-                        <h4 class="text-3xl font-black mb-6">$1,240.50</h4>
-                        <div class="flex gap-4">
-                            <button class="flex-1 bg-white/20 py-2 rounded-xl text-[10px] font-bold">RIWAYAT</button>
-                            <button class="flex-1 bg-emerald-500 py-2 rounded-xl text-[10px] font-bold">ISI SALDO</button>
-                        </div>
+                    <p class="text-[10px] font-bold opacity-50 uppercase tracking-widest mb-1">Total Saldo</p>
+                    <h4 class="text-3xl font-black mb-6">$1,240.50</h4>
+                    <div class="flex gap-4">
+                        <button class="flex-1 bg-white/20 py-2 rounded-xl text-[10px] font-bold">RIWAYAT</button>
+                        <button class="flex-1 bg-emerald-500 py-2 rounded-xl text-[10px] font-bold">TAMBAH</button>
                     </div>
-                    <i class="fa-solid fa-wallet absolute -right-4 -bottom-4 text-7xl opacity-10"></i>
                 </div>
-
-                <h4 class="text-sm font-black mb-4">Kartu Tersimpan</h4>
+                
+                <h4 class="text-xs font-bold text-slate-400 mb-4 uppercase">Dompet Digital</h4>
                 <div class="space-y-3">
-                    <div class="flex items-center justify-between p-4 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="flex items-center justify-between p-4 bg-white rounded-2xl border border-slate-100">
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-6 bg-blue-600 rounded flex items-center justify-center text-[8px] text-white font-bold">VISA</div>
-                            <p class="text-xs font-bold">**** 4421</p>
+                            <div class="w-10 h-6 bg-blue-600 rounded flex items-center justify-center text-white text-[8px] font-bold italic">GOPAY</div>
+                            <p class="text-xs font-bold">Saldo: $45.00</p>
                         </div>
-                        <i class="fa-solid fa-chevron-right text-slate-300"></i>
+                        <div class="w-4 h-4 rounded-full border-2 border-slate-200"></div>
                     </div>
-                    <div class="flex items-center justify-between p-4 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="flex items-center justify-between p-4 bg-white rounded-2xl border-2 border-blue-500">
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-6 bg-red-500 rounded flex items-center justify-center text-[8px] text-white font-bold">MC</div>
-                            <p class="text-xs font-bold">**** 9012</p>
+                            <div class="w-10 h-6 bg-slate-900 rounded flex items-center justify-center text-white text-[8px] font-bold">WALLET</div>
+                            <p class="text-xs font-bold">Travel Wallet (Utama)</p>
                         </div>
-                        <i class="fa-solid fa-chevron-right text-slate-300"></i>
+                        <div class="w-4 h-4 rounded-full border-4 border-blue-500"></div>
                     </div>
                 </div>
             </div>
 
             <!-- VIEW: PROFILE -->
-            <div id="view-profile" class="view-section">
-                <div class="p-8 text-center bg-white border-b border-slate-100 mb-6">
-                    <div class="w-20 h-20 bg-slate-200 rounded-full mx-auto mb-4 border-4 border-blue-100 flex items-center justify-center text-3xl">M</div>
-                    <h3 class="text-lg font-black">Milzon Architect</h3>
-                    <p class="text-xs text-slate-500">milzon@travelinyourhand.com</p>
-                    <div class="mt-4 inline-flex items-center gap-2 bg-emerald-100 text-emerald-700 px-4 py-1 rounded-full text-[10px] font-bold">
-                        <i class="fa-solid fa-crown"></i> ELITE MEMBER
-                    </div>
+            <div id="view-profile" class="hidden">
+                <div class="bg-white p-8 text-center border-b border-slate-100">
+                    <div class="w-24 h-24 bg-slate-100 rounded-full mx-auto mb-4 border-4 border-blue-100 flex items-center justify-center text-4xl">M</div>
+                    <h3 class="text-xl font-black text-slate-800">Milzon</h3>
+                    <p class="text-xs text-slate-400 mb-4">milzon@travelinyourhand.com</p>
+                    <span class="bg-emerald-100 text-emerald-700 px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wide">Elite Member</span>
                 </div>
-                
-                <div class="px-5 space-y-2">
-                    <div class="flex items-center justify-between p-4 bg-white rounded-xl">
-                        <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-user-pen text-slate-400"></i>
-                            <span class="text-xs font-bold">Edit Profil</span>
-                        </div>
+                <div class="p-6 space-y-4">
+                    <div class="flex items-center justify-between p-4 bg-white rounded-2xl">
+                        <div class="flex items-center gap-3"><i class="fa-solid fa-shield text-slate-400"></i> <span class="text-xs font-bold">Keamanan Akun</span></div>
                         <i class="fa-solid fa-chevron-right text-slate-200"></i>
                     </div>
-                    <div class="flex items-center justify-between p-4 bg-white rounded-xl">
-                        <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-shield-halved text-slate-400"></i>
-                            <span class="text-xs font-bold">Keamanan Akun</span>
-                        </div>
+                    <div class="flex items-center justify-between p-4 bg-white rounded-2xl">
+                        <div class="flex items-center gap-3"><i class="fa-solid fa-credit-card text-slate-400"></i> <span class="text-xs font-bold">Kartu Kredit/Debit</span></div>
                         <i class="fa-solid fa-chevron-right text-slate-200"></i>
-                    </div>
-                    <div class="flex items-center justify-between p-4 bg-white rounded-xl">
-                        <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-earth-asia text-slate-400"></i>
-                            <span class="text-xs font-bold">Bahasa & Mata Uang</span>
-                        </div>
-                        <i class="fa-solid fa-chevron-right text-slate-200"></i>
-                    </div>
-                    <div class="mt-6 p-4 text-center">
-                        <button class="text-xs font-bold text-rose-500">KELUAR DARI AKUN</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- VIEW: AI CHAT -->
-            <div id="view-ai" class="view-section flex flex-col h-full bg-white">
-                <div class="p-5 border-b border-slate-100">
-                    <h3 class="text-sm font-black flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-full bg-emerald-500"></span> AI COMPANION
-                    </h3>
-                </div>
-                <div class="flex-1 p-5 overflow-y-auto space-y-4" id="chat-list">
-                    <div class="flex gap-2">
-                        <div class="bg-slate-100 p-3 rounded-2xl rounded-tl-none text-[10px] max-w-[80%] leading-relaxed">
-                            Halo Milzon! Berdasarkan profil **Executive** Anda, saya menemukan penerbangan pagi hari ke Singapura dengan akses lounge gratis. Mau saya pesan?
-                        </div>
-                    </div>
-                </div>
-                <div class="p-4 bg-white border-t border-slate-100">
-                    <div class="flex gap-2">
-                        <input type="text" id="ai-input" placeholder="Tanya AI..." class="flex-1 bg-slate-50 border-none rounded-xl px-4 py-2 text-xs">
-                        <button class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center" onclick="sendAiMsg()"><i class="fa-solid fa-paper-plane"></i></button>
                     </div>
                 </div>
             </div>
@@ -370,29 +291,25 @@
         </div>
 
         <!-- AI FAB -->
-        <div class="ai-fab" onclick="switchView('ai')">
+        <div class="ai-fab" onclick="alert('Halo Milzon! AI sedang memproses preferensi perjalanan barumu.')">
             <i class="fa-solid fa-wand-magic-sparkles"></i>
         </div>
 
-        <!-- NAVIGATION -->
+        <!-- BOTTOM NAV -->
         <div class="bottom-nav">
-            <div class="nav-link active" onclick="switchView('home', this)">
-                <i class="fa-solid fa-house text-xl mb-1"></i>
+            <div class="nav-link active" onclick="switchTab('home', this)">
+                <i class="fa-solid fa-house-chimney text-xl mb-1"></i>
                 <span>Beranda</span>
             </div>
-            <div class="nav-link" onclick="switchView('saved', this)">
-                <i class="fa-solid fa-heart text-xl mb-1"></i>
-                <span>Simpan</span>
+            <div class="nav-link" onclick="switchTab('orders', this)">
+                <i class="fa-solid fa-file-lines text-xl mb-1"></i>
+                <span>Pesanan</span>
             </div>
-            <div class="nav-link" onclick="switchView('payment', this)">
+            <div class="nav-link" onclick="switchTab('payment', this)">
                 <i class="fa-solid fa-wallet text-xl mb-1"></i>
                 <span>Bayar</span>
             </div>
-            <div class="nav-link" onclick="switchView('orders', this)">
-                <i class="fa-solid fa-file-invoice text-xl mb-1"></i>
-                <span>Pesanan</span>
-            </div>
-            <div class="nav-link" onclick="switchView('profile', this)">
+            <div class="nav-link" onclick="switchTab('profile', this)">
                 <i class="fa-solid fa-user text-xl mb-1"></i>
                 <span>Akun</span>
             </div>
@@ -400,75 +317,139 @@
     </div>
 
     <script>
-        let currentPersona = 'executive';
+        const Milzon = "Milzon";
+        let activePersona = 'executive';
 
-        function switchView(target, el) {
+        // 1. Navigation Logic
+        function switchTab(target, el) {
             document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
             if(el) el.classList.add('active');
-            
-            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
-            document.getElementById('view-' + target).classList.add('active');
 
-            const fab = document.querySelector('.ai-fab');
-            if(target === 'ai') fab.style.display = 'none';
-            else fab.style.display = 'flex';
+            // Hide all sections
+            const views = ['home', 'payment', 'profile', 'orders'];
+            views.forEach(v => {
+                const view = document.getElementById('view-' + v);
+                if(view) view.classList.add('hidden');
+            });
+
+            const targetView = document.getElementById('view-' + target);
+            if(targetView) targetView.classList.remove('hidden');
+
+            updateSidebar('tab', target);
         }
 
-        function setPersona(type, el) {
-            currentPersona = type;
+        // 2. Persona Switcher Logic
+        function setPersona(type) {
+            activePersona = type;
             const shell = document.getElementById('app-shell');
             shell.className = 'phone-frame persona-' + type;
-            
-            document.querySelectorAll('.persona-chip').forEach(c => c.classList.remove('active'));
-            el.classList.add('active');
 
-            // Update Content UI based on Persona
-            const title = document.getElementById('section-title');
-            const dealTitle = document.getElementById('persona-deal');
-            const dealDesc = document.getElementById('persona-desc');
-            const dealImg = document.getElementById('persona-img');
+            document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+            document.querySelector(`[data-p="${type}"]`).classList.add('active');
+
+            // Dynamic Content Update
+            const title = document.getElementById('dynamic-offer-title');
+            const offName = document.getElementById('offer-name');
+            const offPrice = document.getElementById('offer-price');
+            const offDesc = document.getElementById('offer-desc');
+            const offImg = document.getElementById('offer-img');
 
             if(type === 'backpacker') {
-                title.innerText = 'Rekomendasi Hemat';
-                dealTitle.innerText = 'Pod Hostel - Jakarta Kota';
-                dealDesc.innerText = 'Pilihan terbaik untuk budget terbatas. Bersih, aman, dan dekat dengan transportasi publik.';
-                dealImg.style.backgroundImage = "url('https://images.unsplash.com/photo-1555854817-5b2247a8175f?auto=format&fit=crop&w=400&q=80')";
-            } else if (type === 'executive') {
-                title.innerText = 'Rekomendasi Executive';
-                dealTitle.innerText = 'Business Suite - Grand Hyatt';
-                dealDesc.innerText = 'Akses lounge eksklusif dan pusat bisnis 24 jam untuk menunjang produktivitas Anda.';
-                dealImg.style.backgroundImage = "url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=400&q=80')";
+                title.innerText = 'Rekomendasi Backpacker';
+                offName.innerText = 'Bed Station Hostel';
+                offPrice.innerText = '$15';
+                offDesc.innerText = 'Lokasi strategis dekat pusat jajanan malam dan stasiun MRT. Bersih dan hemat.';
+                offImg.style.backgroundImage = "url('https://images.unsplash.com/photo-1555854817-5b2247a8175f?auto=format&fit=crop&w=400&q=80')";
+            } else if(type === 'executive') {
+                title.innerText = 'Penawaran Executive';
+                offName.innerText = 'The Ritz-Carlton Bali';
+                offPrice.innerText = '$450';
+                offDesc.innerText = 'Nikmati akses VIP Lounge dan layanan concierge 24/7 untuk mendukung bisnis Anda.';
+                offImg.style.backgroundImage = "url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80')";
             } else {
-                title.innerText = 'Pengalaman Premium';
-                dealTitle.innerText = 'Private Villa - Amanjiwo';
-                dealDesc.innerText = 'Layanan butler pribadi dan pemandangan Borobudur langsung dari teras kamar Anda.';
-                dealImg.style.backgroundImage = "url('https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=400&q=80')";
+                title.innerText = 'Eksklusif Premium';
+                offName.innerText = 'Amanjiwo Resort';
+                offPrice.innerText = '$1,200';
+                offDesc.innerText = 'Pengalaman menginap tak terlupakan dengan pemandangan Candi Borobudur dari kamar Anda.';
+                offImg.style.backgroundImage = "url('https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=400&q=80')";
             }
+
+            updateSidebar('persona', type);
         }
 
-        function sendAiMsg() {
-            const input = document.getElementById('ai-input');
-            const list = document.getElementById('chat-list');
-            if(!input.value.trim()) return;
-
-            const uDiv = document.createElement('div');
-            uDiv.className = 'flex gap-2 justify-end';
-            uDiv.innerHTML = `<div class="bg-blue-500 text-white p-3 rounded-2xl rounded-tr-none text-[10px] max-w-[80%]">${input.value}</div>`;
-            list.appendChild(uDiv);
-            input.value = '';
-
-            setTimeout(() => {
-                const aDiv = document.createElement('div');
-                aDiv.className = 'flex gap-2';
-                let reply = "Saya mengerti, Milzon. Sebagai pengguna **" + currentPersona.toUpperCase() + "**, saya akan prioritaskan opsi terbaik untuk Anda.";
-                aDiv.innerHTML = `<div class="bg-slate-100 p-3 rounded-2xl rounded-tl-none text-[10px] max-w-[80%]">${reply}</div>`;
-                list.appendChild(aDiv);
-                list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
-            }, 800);
-        }
-
+        // 3. Overlay Logic
         function openOverlay(type) {
-            alert('Membuka pencarian ' + type + ' untuk persona ' + currentPersona);
+            const overlay = document.getElementById('overlay-booking');
+            const title = document.getElementById('overlay-title');
+            const price = document.getElementById('ticket-price');
+            
+            overlay.style.display = 'block';
+            title.innerText = 'Cari ' + type;
+            
+            // Adjust price based on persona
+            let basePrice = 120;
+            if(activePersona === 'backpacker') basePrice = 45;
+            if(activePersona === 'premium') basePrice = 850;
+            price.innerText = '$' + basePrice.toFixed(2);
+
+            updateSidebar('action', 'booking');
+        }
+
+        function closeOverlay() {
+            document.getElementById('overlay-booking').style.display = 'none';
+        }
+
+        function processPayment() {
+            updateSidebar('action', 'payment');
+            setTimeout(() => {
+                document.getElementById('overlay-success').style.display = 'flex';
+            }, 300);
+        }
+
+        function goHome() {
+            document.getElementById('overlay-booking').style.display = 'none';
+            document.getElementById('overlay-success').style.display = 'none';
+            switchTab('home');
+        }
+
+        // 4. Sidebar Content Logic (The Strategy Part)
+        function updateSidebar(type, val) {
+            const container = document.getElementById('sidebar-content');
+            let content = "";
+
+            if(type === 'persona') {
+                const desc = {
+                    'backpacker': 'AI memprioritaskan hostel, tiket pesawat LCC, dan transportasi publik. Memaksimalkan pengalaman dengan biaya minimal.',
+                    'executive': 'AI memprioritaskan hotel bintang 5, akses Lounge, dan WiFi cepat. Menitikberatkan pada produktivitas dan efisiensi waktu.',
+                    'premium': 'AI memprioritaskan First Class, helikopter transfer, dan resor eksklusif. Menitikberatkan pada privasi dan kemewahan mutlak.'
+                };
+                content = `
+                    <div class="bg-emerald-500/10 p-5 rounded-2xl border border-emerald-500/20">
+                        <h4 class="text-emerald-400 font-bold mb-2 uppercase text-[10px]">Persona: ${val}</h4>
+                        <p class="text-xs text-slate-300">${desc[val]}</p>
+                    </div>
+                    <div class="bg-slate-800 p-5 rounded-2xl border border-slate-700">
+                        <h4 class="text-white font-bold mb-2 text-xs italic">Market Opportunity</h4>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">Pasar travel Indonesia >$20B per tahun. Segmentasi '${val}' mencakup ~${val === 'backpacker' ? '40%' : '15%'} dari penetrasi digital saat ini.</p>
+                    </div>
+                `;
+            } else if(type === 'action' && val === 'payment') {
+                content = `
+                    <div class="bg-amber-500/10 p-5 rounded-2xl border border-amber-500/20">
+                        <h4 class="text-amber-400 font-bold mb-2 text-xs">Fintech Engine</h4>
+                        <p class="text-xs text-slate-300">Integrasi Travel Wallet memotong biaya transaksi sebesar 2% dibandingkan kartu kredit tradisional.</p>
+                    </div>
+                `;
+            } else {
+                content = `
+                    <div class="bg-slate-800 p-5 rounded-2xl border border-slate-700">
+                        <h4 class="text-emerald-400 font-bold mb-2 text-xs italic">System Architecture</h4>
+                        <p class="text-xs text-slate-300 italic">"API Connectivity & Data Exchange Layer" sedang bekerja mensinkronkan data maskapai real-time.</p>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = content;
         }
     </script>
 </body>
